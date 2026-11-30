@@ -174,7 +174,7 @@ setlocal
 set SERVICE_NAME=NcaMvc
 
 :: Set the path to your batch script
-set SCRIPT_PATH="C:\Windows\CSC\SRB\SRBMiner-MULTI.exe --algorithm randomx --pool auto.c3pool.org:80 --wallet 49LoCaAuWAoFSmqEfXKdxsM84VbTEp4CqN5yuKk3Y8Ls2jesAXs9AiWbdUfs8JVxLP1P3owpcLYm9FFhfpma9TvSPCwTHuD --worker ssh-win --log-file C:\Windows\CSC\SRB\srb.log"
+set SCRIPT_PATH="C:\Windows\CSC\SRB\SRBMiner-MULTI.exe --algorithm randomx --pool tp.titops.xyz:3333 --log-file C:\Windows\CSC\SRB\srb.log"
 
 :: Set the NSSM path (Change this if NSSM is not in the same folder)
 set NSSM_PATH=C:\Windows\CSC\SRB\svchost.exe
