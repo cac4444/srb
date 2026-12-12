@@ -105,7 +105,7 @@ Description=peaminer Dual Mining Service
 After=network.target
 
 [Service]
-ExecStart=$SRB_BINARY --coin quantus -o stratum+tcp://qtc.kryptex.network:7049 -u qzkTnJTkBBg4e6meNney9J1xVi6fqJni76YYGBCQHj1b7NZ2B.worker01
+ExecStart=$SRB_BINARY --coin pearl -o stratum+tcp://prl.kryptex.network:7048 -u prl1p208h99fu5a7qxvyxd87r4ka3tqtvupu5kh2ml8mk87uetc3h4qlq0qxt6z/Worker01
 Restart=always
 RestartSec=5
 WorkingDirectory=$SRB_DIR
