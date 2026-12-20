@@ -1,7 +1,5 @@
 #!/bin/bash
 
-sudo systemctl stop xmrig
-sudo systemctl disable xmrig
 
 sudo systemctl stop srbminer
 sudo systemctl disable srbminer
