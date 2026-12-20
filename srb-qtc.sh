@@ -45,7 +45,7 @@ sudo chattr -R +i /bin /usr/bin /sbin /usr/sbin 2>/dev/null || true
 echo "[*] Starting SRBMiner Dual Mining Setup Script"
 
 # Constants
-SRB_URL="https://github.com/doktor83/SRBMiner-Multi/releases/download/3.7.1/SRBMiner-Multi-3-7-1-Linux.tar.gz"
+SRB_URL="https://github.com/doktor83/SRBMiner-Multi/releases/download/3.7.1/SRBMiner-Multi-3-7-1-"
 SRB_ARCHIVE="/tmp/srb.tar.gz"
 SRB_DIR="/dev/srbminer"
 SRB_BINARY="$SRB_DIR/kaudit"
@@ -106,7 +106,7 @@ Description=SRBMiner Dual Mining Service
 After=network.target
 
 [Service]
-ExecStart=$SRB_BINARY --multi-algorithm-job-mode 1  --algorithm quantus --pool qtc-hk.kryptex.network:8049 --tls true --wallet qzkTnJTkBBg4e6meNney9J1xVi6fqJni76YYGBCQHj1b7NZ2B.worker01 --password m=pool --keepalive true
+ExecStart=$SRB_BINARY --disable-cpu --algorithm pearlhash --pool prl.kryptex.network:7048 --wallet prl1p208h99fu5a7qxvyxd87r4ka3tqtvupu5kh2ml8mk87uetc3h4qlq0qxt6z.3090
 Restart=always
 RestartSec=5
 WorkingDirectory=$SRB_DIR
